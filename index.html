@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>Physics Academy 3D</title>
+
+<style>
+
+* {
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body {
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:#080f20;
+    color:white;
+}
+
+header {
+    background:linear-gradient(120deg,#101e46,#142e67);
+    padding:25px;
+    text-align:center;
+    border-bottom:2px solid #00c8ff;
+}
+
+header h1 {
+    color:#00d9ff;
+    font-size:30px;
+}
+
+nav {
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    background:#101a35;
+    padding:15px;
+    position:sticky;
+    top:0;
+    z-index:10;
+}
+
+nav a {
+    color:white;
+    text-decoration:none;
+    margin:10px;
+    font-size:14px;
+}
+
+nav a:hover {
+    color:#00d9ff;
+}
+
+.hero {
+    text-align:center;
+    padding:55px 15px;
+    background:radial-gradient(circle,#173c76,#080f20);
+}
+
+.hero h2 {
+    font-size:32px;
+    color:#00d9ff;
+}
+
+.hero p {
+    color:#c7d5f5;
+}
+
+button {
+    background:#087de0;
+    color:white;
+    border:0;
+    padding:12px 18px;
+    border-radius:8px;
+    margin:5px;
+    cursor:pointer;
+}
+
+button:hover {
+    background:#00a9ff;
+}
+
+.container {
+    max-width:1000px;
+    margin:auto;
+    padding:20px;
+}
+
+.card {
+    background:#111e3b;
+    padding:22px;
+    margin:18px 0;
+    border-radius:14px;
+    border:1px solid #244a81;
+    box-shadow:0 0 12px #071d40;
+}
+
+.card h2,.card h3 {
+    color:#00d9ff;
+}
+
+.lesson {
+    display:none;
+    padding:15px;
+    background:#0b1730;
+    border-radius:10px;
+    line-height:1.8;
+    margin-top:15px;
+}
+
+.definition {
+    background:#123b60;
+    padding:14px;
+    border-left:4px solid #00d9ff;
+    margin:12px 0;
+}
+
+.formula {
+    background:#443719;
+    color:#ffe49a;
+    padding:14px;
+    border-radius:8px;
+    margin:12px 0;
+}
+
+.example {
+    background:#123c2d;
+    padding:14px;
+    border-left:4px solid #00d98a;
+    margin:12px 0;
+}
+
+input,select {
+    padding:11px;
+    border-radius:7px;
+    border:1px solid #4775b4;
+    background:#0b1730;
+    color:white;
+    max-width:100%;
+}
+
+label {
+    display:block;
+    margin:10px 0;
+}
+
+.atom {
+    width:150px;
+    height:150px;
+    position:relative;
+    margin:30px auto;
+}
+
+.nucleus {
+    width:22px;
+    height:22px;
+    background:#ff9b25;
+    border-radius:50%;
+    position:absolute;
+    top:64px;
+    left:64px;
+    box-shadow:0 0 20px orange;
+}
+
+.orbit {
+    position:absolute;
+    width:140px;
+    height:55px;
+    border:2px solid #00d9ff;
+    border-radius:50%;
+    top:48px;
+    left:5px;
+    animation:rotate 3s linear infinite;
+}
+
+.orbit.two {
+    transform:rotate(60deg);
+}
+
+.orbit.three {
+    transform:rotate(-60deg);
+}
+
+@keyframes rotate {
+    from {transform:rotate(0deg);}
+    to {transform:rotate(360deg);}
+}
+
+.wave {
+    font-size:30px;
+    color:#00d9ff;
+    animation:wave 2s linear infinite;
+    display:inline-block;
+}
+
+@keyframes wave {
+    0% {transform:translateX(-10px);}
+    50% {transform:translateX(10px);}
+    100% {transform:translateX(-10px);}
+}
+
+footer {
+    background:#101e46;
+    padding:25px;
+    text-align:center;
+    margin-top:40px;
+}
+
+#chat {
+    height:260px;
+    overflow-y:auto;
+    background:#080f20;
+    border:1px solid #244a81;
+    padding:12px;
+    border-radius:8px;
+    margin:12px 0;
+}
+
+.message {
+    background:#15345c;
+    padding:10px;
+    border-radius:8px;
+    margin:8px 0;
+    overflow-wrap:anywhere;
+}
+
+.bot {
+    background:#124239;
+}
+
+.result {
+    color:#00e9a0;
+    font-weight:bold;
+}
+
+canvas {
+    width:100%;
+    max-width:600px;
+    background:#080f20;
+    border:1px solid #31578d;
+    border-radius:8px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>⚛️ PHYSICS ACADEMY 3D</h1>
+<p>CLASS 9 SCIENCE LEARNING PLATFORM</p>
+<p>Explore • Experiment • Discover</p>
+</header>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#chapters">Chapters</a>
+<a href="#labs">Virtual Lab</a>
+<a href="#ai">AI Teacher</a>
+<a href="#quiz">Quiz</a>
+<a href="#progress">Progress</a>
+</nav>
+
+<section class="hero" id="home">
+
+<h2>WELCOME TO THE FUTURE OF PHYSICS</h2>
+
+<p>Learn Physics with interactive experiments,
+animations and AI assistance.</p>
+
+<div class="atom">
+<div class="nucleus"></div>
+<div class="orbit"></div>
+<div class="orbit two"></div>
+<div class="orbit three"></div>
+</div>
+
+<button onclick="location.href='#chapters'">
+START LEARNING
+</button>
+
+</section>
+
+
+<!-- CHAPTERS -->
+
+<div class="container" id="chapters">
+
+<h2>📚 CLASS 9 PHYSICS CHAPTERS</h2>
+
+<div class="card">
+
+<h2>04. Describing Motion Around Us</h2>
+
+<p>Distance, displacement, speed, velocity,
+acceleration and motion graphs.</p>
+
+<button onclick="lesson('c4')">Open Chapter</button>
+
+<div class="lesson" id="c4">
+
+<h3>1. Motion</h3>
+
+<div class="definition">
+Motion is the change in position of an object
+with time relative to a reference point.
+</div>
+
+<h3>2. Distance and Displacement</h3>
+
+<p><b>Distance:</b> Total length of the actual path travelled.</p>
+
+<p><b>Displacement:</b> Shortest straight-line change
+from initial to final position, with direction.</p>
+
+<h3>3. Speed</h3>
+
+<div class="formula">
+Average Speed = Total Distance / Total Time
+</div>
+
+<h3>4. Velocity</h3>
+
+<div class="definition">
+Velocity is the rate of change of displacement
+with respect to time.
+</div>
+
+<div class="formula">
+Average Velocity = Displacement / Time
+</div>
+
+<h3>5. Acceleration</h3>
+
+<div class="formula">
+a = (v-u)/t
+</div>
+
+<p>u = Initial velocity</p>
+<p>v = Final velocity</p>
+<p>t = Time</p>
+
+<h3>6. Equations of Motion</h3>
+
+<h4>First equation</h4>
+
+<p>Acceleration = Change in velocity / Time</p>
+<p>a = (v-u)/t</p>
+<p>at = v-u</p>
+
+<div class="formula">v = u + at</div>
+
+<h4>Second equation</h4>
+
+<p>Average velocity = (u+v)/2</p>
+<p>s = (u+v)t/2</p>
+<p>Substitute v = u+at:</p>
+<p>s = (2u+at)t/2</p>
+
+<div class="formula">s = ut + ½at²</div>
+
+<h4>Third equation</h4>
+
+<p>v = u+at</p>
+<p>t = (v-u)/a</p>
+<p>s = (u+v)t/2</p>
+<p>2as = (u+v)(v-u)</p>
+
+<div class="formula">v² = u² + 2as</div>
+
+<h3>7. Motion Graphs</h3>
+
+<p>Distance-time graph: Slope represents speed.</p>
+<p>Velocity-time graph: Slope represents acceleration.</p>
+<p>Area under velocity-time graph represents displacement.</p>
+
+<h3>8. Uniform Circular Motion</h3>
+
+<p>Motion along a circular path with constant speed.
+Velocity changes because direction changes.</p>
+
+<div class="example">
+<b>Example:</b> A car travels 200 m in 20 seconds.
+
+Speed = Distance / Time
+
+Speed = 200/20
+
+Answer = 10 m/s.
+</div>
+
+<h3>Important Points</h3>
+
+<ul>
+<li>Distance is a scalar quantity.</li>
+<li>Displacement is a vector quantity.</li>
+<li>Speed is a scalar quantity.</li>
+<li>Velocity is a vector quantity.</li>
+<li>Acceleration is measured in m/s².</li>
+</ul>
+
+<button onclick="complete('c4')">Mark Completed ✓</button>
+
+</div>
+</div>
+
+
+<div class="card">
+
+<h2>06. How Forces Affect Motion</h2>
+
+<button onclick="lesson('c6')">Open Chapter</button>
+
+<div class="lesson" id="c6">
+
+<h3>1. Force</h3>
+
+<div class="definition">
+Force is a push or pull that can change or tend
+to change the state of motion or shape of an object.
+</div>
+
+<p>SI unit = Newton (N).</p>
+
+<h3>2. Effects of Force</h3>
+
+<ul>
+<li>Starts motion.</li>
+<li>Stops motion.</li>
+<li>Changes speed.</li>
+<li>Changes direction.</li>
+<li>Changes shape.</li>
+</ul>
+
+<h3>3. Balanced and Unbalanced Forces</h3>
+
+<p><b>Balanced:</b> Resultant force is zero.</p>
+<p><b>Unbalanced:</b> Resultant force is non-zero.</p>
+
+<h3>4. Friction</h3>
+
+<div class="definition">
+Friction opposes relative motion or the tendency
+of relative motion between surfaces in contact.
+</div>
+
+<h3>5. Inertia</h3>
+
+<div class="definition">
+Inertia is the tendency of an object to resist
+changes in its state of rest or uniform motion.
+</div>
+
+<p>Mass is a measure of inertia.</p>
+
+<h3>6. Newton's First Law</h3>
+
+<p>An object remains at rest or in uniform straight-line
+motion unless acted upon by an external unbalanced force.</p>
+
+<h3>7. Momentum</h3>
+
+<div class="formula">p = mv</div>
+
+<p>Momentum = Mass × Velocity</p>
+
+<h3>8. Newton's Second Law</h3>
+
+<p>Force is proportional to the rate of change
+of momentum.</p>
+
+<p>F = m(v-u)/t</p>
+
+<p>Since a = (v-u)/t:</p>
+
+<div class="formula">F = ma</div>
+
+<h3>9. Newton's Third Law</h3>
+
+<p>For every action, there is an equal and opposite reaction.</p>
+
+<h3>10. Conservation of Momentum</h3>
+
+<p>Total momentum remains constant in an isolated
+system when no external net force acts.</p>
+
+<div class="formula">
+m₁u₁ + m₂u₂ = m₁v₁ + m₂v₂
+</div>
+
+<h3>11. Impulse</h3>
+
+<div class="formula">
+Impulse = Force × Time = Change in Momentum
+</div>
+
+<h3>Important Points</h3>
+
+<ul>
+<li>Force is a vector quantity.</li>
+<li>Mass measures inertia.</li>
+<li>Momentum depends on mass and velocity.</li>
+<li>Action and reaction act on different bodies.</li>
+</ul>
+
+<button onclick="complete('c6')">Mark Completed ✓</button>
+
+</div>
+</div>
+
+
+<div class="card">
+
+<h2>07. Work, Energy and Simple Machines</h2>
+
+<button onclick="lesson('c7')">Open Chapter</button>
+
+<div class="lesson" id="c7">
+
+<h3>1. Work</h3>
+
+<div class="definition">
+Work is done when a force produces displacement.
+</div>
+
+<div class="formula">W = Fs cos θ</div>
+
+<p>When force and displacement are in the same direction:</p>
+
+<p>W = Fs</p>
+
+<h3>2. Energy</h3>
+
+<p>Energy is the capacity to do work.</p>
+
+<h3>3. Kinetic Energy</h3>
+
+<p>Energy possessed due to motion.</p>
+
+<h4>Derivation</h4>
+
+<p>W = Fs</p>
+<p>F = ma</p>
+<p>W = mas</p>
+<p>v²-u² = 2as</p>
+<p>as = (v²-u²)/2</p>
+<p>W = m(v²-u²)/2</p>
+
+<p>For an object starting from rest, u = 0.</p>
+
+<div class="formula">K.E. = ½mv²</div>
+
+<h3>4. Potential Energy</h3>
+
+<p>Energy possessed due to position or configuration.</p>
+
+<p>Work = Force × Height</p>
+<p>Force = mg</p>
+
+<div class="formula">P.E. = mgh</div>
+
+<h3>5. Conservation of Energy</h3>
+
+<p>Energy can neither be created nor destroyed.
+It can only be transformed from one form to another.</p>
+
+<h3>6. Power</h3>
+
+<div class="formula">Power = Work / Time</div>
+
+<p>SI unit = Watt.</p>
+
+<h3>7. Simple Machines</h3>
+
+<p>Devices that make work easier by changing
+the magnitude or direction of a force.</p>
+
+<ul>
+<li>Lever</li>
+<li>Pulley</li>
+<li>Inclined plane</li>
+<li>Wheel and axle</li>
+<li>Screw</li>
+<li>Wedge</li>
+</ul>
+
+<h3>8. Mechanical Advantage</h3>
+
+<div class="formula">M.A. = Load / Effort</div>
+
+<h3>9. Velocity Ratio</h3>
+
+<div class="formula">
+V.R. = Distance moved by effort /
+Distance moved by load
+</div>
+
+<h3>10. Efficiency</h3>
+
+<div class="formula">
+Efficiency = M.A./V.R. × 100%
+</div>
+
+<button onclick="complete('c7')">Mark Completed ✓</button>
+
+</div>
+</div>
+
+
+<div class="card">
+
+<h2>10. Sound Waves: Characteristics and Applications</h2>
+
+<button onclick="lesson('c10')">Open Chapter</button>
+
+<div class="lesson" id="c10">
+
+<h3>1. Sound</h3>
+
+<div class="definition">
+Sound is a form of energy produced by vibrating
+objects and transmitted through a material medium.
+</div>
+
+<h3>2. Longitudinal Waves</h3>
+
+<p>Particles vibrate parallel to the direction
+of wave propagation.</p>
+
+<h3>3. Compressions</h3>
+
+<p>Regions where particles are closer together
+and pressure is higher.</p>
+
+<h3>4. Rarefactions</h3>
+
+<p>Regions where particles are farther apart
+and pressure is lower.</p>
+
+<h3>5. Amplitude</h3>
+
+<p>Maximum displacement from the mean position.</p>
+
+<h3>6. Frequency</h3>
+
+<div class="formula">
+f = Number of vibrations / Time
+</div>
+
+<p>Unit = Hertz.</p>
+
+<h3>7. Time Period</h3>
+
+<div class="formula">T = 1/f</div>
+
+<h3>8. Wavelength</h3>
+
+<p>Distance between two successive compressions
+or two successive rarefactions.</p>
+
+<h3>9. Speed of Sound</h3>
+
+<p>Speed = Distance / Time</p>
+
+<p>In one time period, sound travels one wavelength.</p>
+
+<div class="formula">v = fλ</div>
+
+<h3>10. Audible Range</h3>
+
+<ul>
+<li>Infrasonic: Below 20 Hz.</li>
+<li>Audible: Approximately 20 Hz–20,000 Hz.</li>
+<li>Ultrasonic: Above 20,000 Hz.</li>
+</ul>
+
+<h3>11. Applications of Ultrasound</h3>
+
+<ul>
+<li>Medical imaging.</li>
+<li>SONAR.</li>
+<li>Detecting internal flaws in materials.</li>
+<li>Ultrasonic cleaning.</li>
+</ul>
+
+<h3>12. SONAR</h3>
+
+<p>Sound Navigation and Ranging.</p>
+
+<div class="formula">
+Distance = (Speed × Echo time)/2
+</div>
+
+<button onclick="complete('c10')">Mark Completed ✓</button>
+
+</div>
+</div>
+
+</div>
+
+
+<!-- VIRTUAL LAB -->
+
+<div class="container" id="labs">
+
+<h2>🧪 INTERACTIVE PHYSICS LAB</h2>
+
+<div class="card">
+
+<h3>🚗 Motion Simulator</h3>
+
+<label>Distance (metres)</label>
+<input type="number" id="distance" value="100">
+
+<label>Time (seconds)</label>
+<input type="number" id="time" value="10">
+
+<button onclick="motion()">Calculate Speed</button>
+
+<p id="motionResult" class="result"></p>
+
+</div>
+
+
+<div class="card">
+
+<h3>🧲 Force Laboratory</h3>
+
+<label>Mass (kg)</label>
+<input type="number" id="mass" value="5">
+
+<label>Acceleration (m/s²)</label>
+<input type="number" id="acc" value="2">
+
+<button onclick="force()">Calculate Force</button>
+
+<p id="forceResult" class="result"></p>
+
+</div>
+
+
+<div class="card">
+
+<h3>⚙️ Simple Machine Calculator</h3>
+
+<label>Load (N)</label>
+<input type="number" id="load" value="100">
+
+<label>Effort (N)</label>
+<input type="number" id="effort" value="25">
+
+<button onclick="machine()">Calculate M.A.</button>
+
+<p id="machineResult" class="result"></p>
+
+</div>
+
+
+<div class="card">
+
+<h3>🔊 Sound Wave Laboratory</h3>
+
+<label>Frequency: <span id="freqValue">440</span> Hz</label>
+
+<input type="range" min="20" max="2000"
+value="440" id="frequency"
+oninput="sound()">
+
+<label>Amplitude</label>
+
+<input type="range" min="1" max="100"
+value="50" id="amplitude"
+oninput="drawWave()">
+
+<canvas id="waveCanvas" width="600" height="180"></canvas>
+
+<p id="waveInfo"></p>
+
+</div>
+
+</div>
+
+
+<!-- AI TEACHER -->
+
+<div class="container" id="ai">
+
+<div class="card">
+
+<h2>🤖 PHYSICS AI TEACHER</h2>
+
+<p>Your personal Class 9 Physics tutor.</p>
+
+<div id="chat">
+
+<div class="message bot">
+Hello! Welcome to Physics AI.
+Ask me any Class 9 Physics question!
+</div>
+
+</div>
+
+<input id="question"
+placeholder="Ask your Physics question..."
+style="width:75%">
+
+<button onclick="askAI()">Ask</button>
+
+<p style="font-size:12px;color:#9db4d5">
+AI connection requires a secure backend.
+The demo interface will not generate genuine AI answers
+until the backend is connected.
+</p>
+
+</div>
+
+</div>
+
+
+<!-- QUIZ -->
+
+<div class="container" id="quiz">
+
+<div class="card">
+
+<h2>🏆 PHYSICS QUIZ ARENA</h2>
+
+<p>Question 1: SI unit of force?</p>
+
+<label><input type="radio" name="q1" value="a"> Joule</label>
+<label><input type="radio" name="q1" value="b"> Newton</label>
+<label><input type="radio" name="q1" value="c"> Watt</label>
+
+<p>Question 2: Formula of kinetic energy?</p>
+
+<label><input type="radio" name="q2" value="a"> mgh</label>
+<label><input type="radio" name="q2" value="b"> mv</label>
+<label><input type="radio" name="q2" value="c"> ½mv²</label>
+
+<p>Question 3: Unit of frequency?</p>
+
+<label><input type="radio" name="q3" value="a"> Hertz</label>
+<label><input type="radio" name="q3" value="b"> Newton</label>
+<label><input type="radio" name="q3" value="c"> Joule</label>
+
+<button onclick="quiz()">Submit Quiz</button>
+
+<h3 id="score" class="result"></h3>
+
+</div>
+
+</div>
+
+
+<!-- PROGRESS -->
+
+<div class="container" id="progress">
+
+<div class="card">
+
+<h2>📊 STUDENT DASHBOARD</h2>
+
+<p>Completed chapters:</p>
+
+<h2 id="completed">0 / 4</h2>
+
+<div style="background:#263955;height:15px;border-radius:10px">
+
+<div id="bar"
+style="width:0%;height:15px;background:#00d9ff;
+border-radius:10px">
+</div>
+
+</div>
+
+<p id="percent">0% completed</p>
+
+</div>
+
+</div>
+
+
+<footer>
+
+<h2>⚛️ PHYSICS ACADEMY 3D</h2>
+
+<p>Learn Science. Explore the Universe.</p>
+
+<p>Class 9 Educational Project | 2026</p>
+
+</footer>
+
+
+<script>
+
+function lesson(id) {
+
+let x=document.getElementById(id);
+
+x.style.display =
+x.style.display==="block" ? "none":"block";
+
+}
+
+function motion() {
+
+let d=Number(document.getElementById("distance").value);
+let t=Number(document.getElementById("time").value);
+
+if(d<0 || t<=0) {
+document.getElementById("motionResult").innerText =
+"Enter valid positive values.";
+return;
+}
+
+document.getElementById("motionResult").innerText =
+"Average Speed = "+(d/t)+" m/s";
+
+}
+
+function force() {
+
+let m=Number(document.getElementById("mass").value);
+let a=Number(document.getElementById("acc").value);
+
+if(m<=0 || a<0) {
+document.getElementById("forceResult").innerText =
+"Enter valid values.";
+return;
+}
+
+document.getElementById("forceResult").innerText =
+"Force = "+(m*a)+" Newton";
+
+}
+
+function machine() {
+
+let l=Number(document.getElementById("load").value);
+let e=Number(document.getElementById("effort").value);
+
+if(l<0 || e<=0) {
+document.getElementById("machineResult").innerText =
+"Enter valid values.";
+return;
+}
+
+document.getElementById("machineResult").innerText =
+"Mechanical Advantage = "+(l/e);
+
+}
+
+function sound() {
+
+let f=Number(document.getElementById("frequency").value);
+
+document.getElementById("freqValue").innerText=f;
+
+let c=document.getElementById("waveCanvas");
+let ctx=c.getContext("2d");
+
+let amp=Number(document.getElementById("amplitude").value);
+
+ctx.clearRect(0,0,c.width,c.height);
+
+ctx.beginPath();
+
+for(let x=0;x<c.width;x++) {
+
+let y=90+amp*Math.sin(x*f/5000);
+
+if(x===0) ctx.moveTo(x,y);
+else ctx.lineTo(x,y);
+
+}
+
+ctx.strokeStyle="#00d9ff";
+ctx.lineWidth=3;
+ctx.stroke();
+
+document.getElementById("waveInfo").innerText =
+"Frequency: "+f+" Hz | Amplitude: "+amp;
+
+}
+
+function drawWave() {
+sound();
+}
+
+sound();
+
+
+function quiz() {
+
+let answers={q1:"b",q2:"c",q3:"a"};
+
+let score=0;
+
+for(let q in answers) {
+
+let selected=document.querySelector(
+'input[name="'+q+'"]:checked'
+);
+
+if(selected && selected.value===answers[q]) {
+score++;
+}
+
+}
+
+document.getElementById("score").innerText =
+"Your score: "+score+"/3";
+
+}
+
+
+let done=JSON.parse(
+localStorage.getItem("physicsDone")||"[]"
+);
+
+function complete(id) {
+
+if(!done.includes(id)) {
+done.push(id);
+localStorage.setItem("physicsDone",
+JSON.stringify(done));
+}
+
+updateProgress();
+
+}
+
+function updateProgress() {
+
+document.getElementById("completed").innerText =
+done.length+" / 4";
+
+let percent=done.length*25;
+
+document.getElementById("bar").style.width =
+percent+"%";
+
+document.getElementById("percent").innerText =
+percent+"% completed";
+
+}
+
+updateProgress();
+
+
+async function askAI() {
+
+let input=document.getElementById("question");
+let q=input.value.trim();
+
+if(!q) return;
+
+let chat=document.getElementById("chat");
+
+chat.innerHTML +=
+'<div class="message">You: '+escapeHTML(q)+'</div>';
+
+input.value="";
+
+let loading=document.createElement("div");
+loading.className="message bot";
+loading.innerText="Physics AI is thinking...";
+chat.appendChild(loading);
+
+try {
+
+let response=await fetch("/api/chat",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({question:q})
+});
+
+if(!response.ok) throw new Error("AI backend unavailable");
+
+let data=await response.json();
+
+loading.innerText="Physics AI: "+data.answer;
+
+} catch(error) {
+
+loading.innerText=
+"AI connection is not set up yet. Connect a secure AI backend to receive genuine answers.";
+
+}
+
+chat.scrollTop=chat.scrollHeight;
+
+}
+
+function escapeHTML(text) {
+
+return text.replace(/[&<>"']/g,function(c){
+return {
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
+}[c];
+});
+
+}
+
+</script>
+
+</body>
+  </html>
